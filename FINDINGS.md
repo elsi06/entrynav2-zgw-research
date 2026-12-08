@@ -12,7 +12,7 @@ Two additional fresh QEMU boots combined the normal media path with the original
 
 The guest uses a replacement kernel and shims for missing QEMU devices and graphics functions. In the normal USB-path runs, the original media processes and SSH service were started manually. The HMI did not have a decoder or allocation probe loaded. Memory layout, timing, and boot behavior may differ on a vehicle head unit.
 
-The separate [EntryEvo Shell Lab](https://github.com/elsi06/entryevo-shell-lab) contains a QEMU base-shell helper and offline ECU experiments. It is not the experimental setup used for these cover-art observations and does not reproduce this finding.
+The separate [EntryEvo Shell Lab](https://github.com/elsi06/entryevo-shell-lab) contains a QEMU base-shell helper and offline ECU experiments. That repository does not contain the cover-art experiments or their artifacts. The finding itself **was reproduced multiple times** in a different isolated QEMU setup, as detailed above.
 
 ## Vehicle observation
 
