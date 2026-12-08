@@ -12,6 +12,8 @@ Two additional fresh QEMU boots combined the normal media path with the original
 
 The guest uses a replacement kernel and shims for missing QEMU devices and graphics functions. In the normal USB-path runs, the original media processes and SSH service were started manually. The HMI did not have a decoder or allocation probe loaded. Memory layout, timing, and boot behavior may differ on a vehicle head unit.
 
+The separate [EntryEvo HU Lab](https://github.com/elsi06/entryevo-hu-lab) is a base-shell helper. It is not the experimental setup used for these cover-art observations and does not reproduce this finding.
+
 ## Vehicle observation
 
 During a test on the owner-controlled vehicle, the cover art and later a generic USB icon appeared. After a head-unit restart, TCP/22 checks timed out. This neither proves nor rules out a temporary success before the restart. A reliable recovery path after an HMI crash has not been confirmed on the vehicle.

@@ -38,6 +38,10 @@ These addresses are from a reserved documentation range and must be replaced wit
 
 ## Contributing
 
-Contributions to protocol tests, documentation, and the synthetic model are welcome. Submit only your own data or data you have permission to share. Do not post firmware, credentials, or vehicle identifiers in issues or pull requests. BMW provides an [Automotive security program](https://www.bmwgroup.com/en/general/Security.html) for vehicle-related findings.
+Contributions to protocol tests, documentation, and the synthetic model are welcome. Submit only your own data or data you have permission to share. Do not post firmware, credentials, or vehicle identifiers in issues or pull requests.
+
+## Separate emulator project
+
+The [EntryEvo HU Lab](https://github.com/elsi06/entryevo-hu-lab) contains a QEMU base-shell helper built from a locally supplied firmware copy. It is a separate project and does not reproduce the cover-art finding described here. The root-code and SSH observations in [FINDINGS.md](FINDINGS.md) came from a different, isolated experimental setup.
 
 Original code and text in this repository are available under the [MIT License](LICENSE).
