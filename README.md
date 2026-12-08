@@ -42,6 +42,6 @@ Contributions to protocol tests, documentation, and the synthetic model are welc
 
 ## Separate emulator project
 
-The [EntryEvo HU Lab](https://github.com/elsi06/entryevo-hu-lab) contains a QEMU base-shell helper built from a locally supplied firmware copy. It is a separate project and does not reproduce the cover-art finding described here. The root-code and SSH observations in [FINDINGS.md](FINDINGS.md) came from a different, isolated experimental setup.
+The [EntryEvo Shell Lab](https://github.com/elsi06/entryevo-shell-lab) contains a QEMU base-shell helper and separate offline ECU startup experiments built from locally supplied firmware copies. It does not reproduce the cover-art finding described here. The root-code and SSH observations in [FINDINGS.md](FINDINGS.md) came from a different, isolated experimental setup.
 
 Original code and text in this repository are available under the [MIT License](LICENSE).
