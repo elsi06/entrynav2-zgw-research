@@ -1,13 +1,13 @@
-# EntryNav2 / ZGW: offenes Diagnose- und Netzwerklabor
+# EntryNav2 / ZGW: Diagnostic and Network Lab
 
-**Forschungsstand:** [Ein präpariertes USB-Mediencover führte im isolierten QEMU-Labor zu Root-Codeausführung und Root-SSH](FINDINGS.md). Am Fahrzeug ist dieser Erfolg nicht nachgewiesen. Der Bericht legt die Beobachtungen und Grenzen offen, damit andere Forschende sie unabhängig prüfen können.
+**Research status:** [A crafted USB media cover produced root code execution and root SSH access in an isolated QEMU lab](FINDINGS.md). This result has not been demonstrated in the vehicle. The report sets out the observations and limitations for independent review.
 
-Dieses Repository enthält zwei voneinander getrennte Python-Werkzeuge für die Forschung am eigenen BMW/MINI-Fahrzeug:
+This repository contains two separate Python tools for research on an owner-controlled BMW/MINI vehicle:
 
-- `zgw_lab.py` ist ein **synthetisches** TCP-Gateway auf `127.0.0.1`. Es führt keine BMW-Firmware aus und beschreibt kein verifiziertes Verhalten eines realen ZGW.
-- `hu_ssh.py` liest über HSFZ zwei feste Diagnosekennungen der HU oder prüft das SSH-Banner eines ausdrücklich angegebenen Endpunkts. Es aktiviert keinen Dienst, meldet sich nicht an, schreibt keine Codierung und scannt keine Ziele automatisch.
+- `zgw_lab.py` is a **synthetic** TCP gateway on `127.0.0.1`. It does not run BMW firmware or establish how a real ZGW behaves.
+- `hu_ssh.py` reads two fixed HU diagnostic identifiers over HSFZ or checks the SSH banner of an explicitly supplied endpoint. It does not enable a service, log in, change coding, or scan targets automatically.
 
-Python 3 genügt; zusätzliche Pakete sind nicht erforderlich.
+Python 3 is sufficient; no additional packages are required.
 
 ## Tests
 
@@ -15,29 +15,29 @@ Python 3 genügt; zusätzliche Pakete sind nicht erforderlich.
 python3 -m unittest discover -s tests -v
 ```
 
-Die Tests verwenden künstliche Antworten und einen lokalen Echo-Dienst. Sie benötigen kein Fahrzeug.
+The tests use synthetic responses and a local echo service. They do not require a vehicle.
 
-## Synthetisches Gateway
+## Synthetic gateway
 
 ```sh
 python3 zgw_lab.py
 python3 zgw_lab.py --allow-ssh --upstream-port 2222
 ```
 
-Das Modell lauscht nur auf IPv4-Loopback, standardmäßig Port 12222. Im ersten Modus schließt es Verbindungen; im zweiten leitet es sie an einen bereits vorhandenen Dienst auf `127.0.0.1:2222` weiter. Es startet selbst keinen SSH-Server.
+The model listens only on IPv4 loopback, on port 12222 by default. In the first mode it closes connections; in the second it forwards them to an existing service on `127.0.0.1:2222`. It does not start an SSH server.
 
-## Lesende HU-Diagnose
+## Read-only HU diagnostics
 
-Zuerst ohne Netzwerkzugriff prüfen, welche Anfragen geplant sind:
+First, inspect the planned requests without network access:
 
 ```sh
 python3 hu_ssh.py inspect --gateway 192.0.2.10 --source 192.0.2.20 --dry-run
 ```
 
-Die Adressen stammen aus dem reservierten Dokumentationsbereich und müssen vor einer eigenen Messung an die tatsächliche ENET-Konfiguration angepasst werden. `inspect` sendet ausschließlich ReadDataByIdentifier für `F101` und `172A` an HU-Adresse `0x63`. Das IP-Layout von `172A` ist für EntryEvo unbestätigt. JSON-Ausgaben können fahrzeugspezifische Informationen enthalten und gehören nicht in öffentliche Issues.
+These addresses are from a reserved documentation range and must be replaced with the actual ENET configuration for a local measurement. `inspect` sends only ReadDataByIdentifier requests for `F101` and `172A` to HU address `0x63`. The `172A` IP layout is unverified for EntryEvo. JSON output may contain vehicle-specific information and should not be posted in public issues.
 
-## Mitarbeit
+## Contributing
 
-Beiträge zu Protokolltests, Dokumentation und dem synthetischen Modell sind willkommen. Bitte nur eigene oder zur Weitergabe freigegebene Daten einreichen. Keine Firmware, Zugangsdaten oder Fahrzeugkennungen in Issues oder Pull Requests posten. Für eigene fahrzeugbezogene Sicherheitsfunde bietet BMW das [Automotive-Programm](https://www.bmwgroup.com/en/general/Security.html) an.
+Contributions to protocol tests, documentation, and the synthetic model are welcome. Submit only your own data or data you have permission to share. Do not post firmware, credentials, or vehicle identifiers in issues or pull requests. BMW provides an [Automotive security program](https://www.bmwgroup.com/en/general/Security.html) for vehicle-related findings.
 
-Eigener Code und eigene Texte in diesem Repository stehen unter der [MIT-Lizenz](LICENSE).
+Original code and text in this repository are available under the [MIT License](LICENSE).

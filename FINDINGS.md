@@ -1,26 +1,26 @@
-# Präpariertes Mediencover: Root-Codeausführung im EntryNav2-Labor
+# Crafted media cover: Root code execution in the EntryNav2 lab
 
-Stand: 8. Dezember 2026. Diese Untersuchung betrifft eine eigene BMW/MINI-Head-Unit und eine isolierte QEMU-Kopie der EntryNav2-Software `SWFL 00003BB8 / 002.176.001`. Es wurde keine Root-Codeausführung am Fahrzeug nachgewiesen.
+As of December 8, 2026, this research concerns an owner-controlled BMW/MINI head unit and an isolated QEMU copy of EntryNav2 software `SWFL 00003BB8 / 002.176.001`. Root code execution has not been demonstrated in the vehicle.
 
-## Beobachtung
+## Observation
 
-Ein speziell präpariertes PNG als Coverbild einer MP3-Datei erreichte über den normalen USB-Medienpfad den originalen Bilddekoder der HMI. In einer Laborserie führte die untersuchte Variante in fünf von sieben Läufen Root-Code aus; in zwei Läufen stürzte die HMI ohne Root-Erfolg ab. Diese Quote ist keine Schätzung für das Fahrzeug.
+A specially crafted PNG embedded as MP3 cover art reached the original HMI image decoder through the normal USB media path. In one lab series, the tested variant executed root code in five of seven runs; in two runs, the HMI crashed without root code execution. This ratio is not an estimate of success in a vehicle.
 
-Zwei weitere frische QEMU-Boots verbanden den natürlichen Medienweg mit der Originalkonfiguration für SSH und Firewall. In beiden Läufen wurde Root-Codeausführung beobachtet, danach die flüchtige Freigabe für TCP/22 und ein erfolgreicher Root-SSH-Login über ein ausschließlich virtuelles Netz. Die HMI wurde nach dem Lauf manuell neu gestartet. Ein getrennter Boot mit Produkt-systemd bestätigte den Original-SSH-Socket nach Firewall-Freigabe; beide Aufbauten wurden nicht in einem einzigen Lauf kombiniert.
+Two additional fresh QEMU boots combined the normal media path with the original SSH and firewall configuration. Both runs showed root code execution, followed by a temporary TCP/22 firewall exception and a successful root SSH login over an entirely virtual network. The HMI was then restarted manually. A separate boot using the production systemd configuration confirmed that the original SSH socket accepted a root login after the firewall exception. These two setups were not combined in a single run.
 
-## Was der Laboraufbau verändert
+## Lab-specific changes
 
-Der Gast verwendet einen Ersatzkernel und Shims für fehlende QEMU-Geräte und Grafikfunktionen. Im natürlichen USB-Lauf wurden Original-Medienprozesse sowie der Original-SSH-Dienst manuell gestartet. Die HMI hatte weder eine Decoder- noch eine Allokationssonde geladen. Die Speicherbelegung, das Timing und der Bootablauf der Fahrzeug-HU können abweichen.
+The guest uses a replacement kernel and shims for missing QEMU devices and graphics functions. In the normal USB-path runs, the original media processes and SSH service were started manually. The HMI did not have a decoder or allocation probe loaded. Memory layout, timing, and boot behavior may differ on a vehicle head unit.
 
-## Fahrzeugbeobachtung
+## Vehicle observation
 
-Bei einem Test am eigenen Fahrzeug wurden ein Cover und später ein generisches USB-Symbol angezeigt. Nach einem HU-Neustart endeten TCP/22-Prüfungen in Timeouts. Ein flüchtiger Erfolg vor dem Neustart ist damit weder belegt noch ausgeschlossen. Ein verlässlicher Rückweg nach einem HMI-Absturz ist am Fahrzeug nicht bestätigt.
+During a test on the owner-controlled vehicle, the cover art and later a generic USB icon appeared. After a head-unit restart, TCP/22 checks timed out. This neither proves nor rules out a temporary success before the restart. A reliable recovery path after an HMI crash has not been confirmed on the vehicle.
 
-## Offene Forschungsfragen
+## Open research questions
 
-- Unter welchen Bedingungen wird das Cover auf einer serienmäßigen HU dekodiert, und wie unterscheidet sich deren Speicherbelegung vom Labor?
-- Wie zuverlässig ist die beobachtete Root-Codeausführung über verschiedene Softwarestände und Boots?
-- Wie verhält sich der produktive ResetManager bei einem HMI-Absturz?
-- Welche Messungen lassen sich rein lesend und ohne Änderungen an Codierung oder Firmware durchführen?
+- Under what conditions does a stock head unit decode the cover, and how does its memory layout differ from the lab?
+- How reliably does the observed root code execution reproduce across software versions and boots?
+- How does the production ResetManager respond to an HMI crash?
+- Which measurements can be made read-only, without changing coding or firmware?
 
-Der öffentliche Stand enthält absichtlich keine präparierten Coverdateien, Payload-Generatoren, proprietären Firmwaredateien, Passwörter oder Fahrzeugkennungen. Der Bericht dient der unabhängigen Einordnung der Laborbelege und ist keine Anleitung für den Fahrzeugeinsatz.
+This public repository contains no crafted cover files, payload generators, proprietary firmware, passwords, or vehicle identifiers. The report supports independent assessment of the lab evidence and is not a procedure for use on a vehicle.
