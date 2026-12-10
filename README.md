@@ -40,6 +40,17 @@ These addresses are from a reserved documentation range and must be replaced wit
 
 Contributions to protocol tests, documentation, and the synthetic model are welcome. Submit only your own data or data you have permission to share. Do not post firmware, credentials, or vehicle identifiers in issues or pull requests.
 
+## Head-unit filesystem observed on the MINI
+
+On 10 December 2026, after a signed Store update on a MINI F56 EntryEvo, the running head unit reported these ext4 mounts in `/proc/mounts`:
+
+| Mount | Observed options | Consequence for a Store installation |
+| --- | --- | --- |
+| `/` (includes `/opt`) | `ro,relatime,data=ordered` | The system rejects writes to the plugin installation paths under `/opt` while this mount is read-only. |
+| `/var/local` (includes `/var/local/data`) | `rw,nosuid,nodev,noexec,relatime,data=ordered` | The Store can save downloads and settings here. The kernel refuses direct execution of binaries from this mount. |
+
+These flags describe the head unit on this vehicle. To reproduce the installation conditions in a head-unit emulator, model both mounts. The synthetic ZGW in this repository only forwards TCP traffic. The signed Android Auto installer and the read-only installation test live in the [EntryNav2 Store repository](https://github.com/elsi06/entrynav2_store/tree/v0.2.3-beta.1/hu_store).
+
 ## Separate emulator project
 
 The [EntryEvo Shell Lab](https://github.com/elsi06/entryevo-shell-lab) contains a QEMU base-shell helper and separate offline ECU startup experiments built from locally supplied firmware copies. That repository does not contain the cover-art experiments. Those experiments **did reproduce root code execution repeatedly in a different isolated QEMU setup**: five of seven runs in one series, followed by root SSH access in two additional boots. See [FINDINGS.md](FINDINGS.md) for the evidence and limits.
